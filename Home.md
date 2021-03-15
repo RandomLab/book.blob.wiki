@@ -50,3 +50,13 @@ Mais les autres parties sont directement en HTML pour qu'elles soient plus préc
     - Le dossier `public/` qui contient les autres briques de notre projet : les feuilles de styles et les fontes, les scripts JS qui permettent de manipuler le contenu dans le navigateur ainsi que les médias présentés dans la page web (images...).
 
 Il est très important de comprendre la place des fichiers dans la "chaîne" de conversion du projet, pour ne pas perdre du temps à éditer un fichier (qui change effectivement le résultat visualisé) mais qui sera écrasé et remplacé par une nouvelle version lors de l'édition d'un autre fichier ou le redémarrage du serveur. Grossièrement, des fichiers sont là pour nous les humains et que d'autres sont seulement manipulés par le serveur. Pour bien les différenciés et organiser le dépôt git, le fichier `.gitignore` permet d'exclure justement tous les fichiers qui sont générés par le programme de la sauvegarde et du versionnage du dépôt puisqu'ils ne sont pas nécessaires à son exécution puisque généré « à la volée ». 
+
+## fonctionnement du serveur de développement:
+
+une fois Node installé :
+
+- `npm install` dans le dépot git une fois cloné pour installer les modules node.js 
+- `npm run watch-ts` lance un *deamon* qui va « transpiler » des sources du serveur à chaque fois qu'elles sont éditées
+- `npm run watch-node` lance un *deamon* qui va relancer le serveur à chaque nouvelle transpilation (par contre il doit être relancé à la main lors de l'édition des autres sources du projet (markdown, html...))
+
+on a donc trois étapes distinctes, la transpilation des sources du serveur (elle existe seulement parcequ'elles sont écrites en TypeScript) puis le lancement ou le restart du serveur (conversion et manipulation des fichiers sources de la revue en source web) et enfin lorsque l'on va sur l'adresse `localhost:3000` avec un navigateur et que le contenu est servi et présenté. 
